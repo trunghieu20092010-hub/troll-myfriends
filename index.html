@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>HACKED BY HIEU</title>
+    <style>
+        body, html { height: 100%; margin: 0; overflow: hidden; background-color: black; font-family: 'Courier New', Courier, monospace; color: #0f0; }
+        #canvas { position: fixed; top: 0; left: 0; z-index: -1; }
+        #main { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; cursor: pointer; }
+        .warning { color: #f00; font-size: 40px; font-weight: bold; border: 5px solid #f00; padding: 20px; box-shadow: 0 0 30px #f00; display: none; animation: blink 0.5s infinite; }
+        .info { font-size: 20px; margin-top: 20px; display: none; }
+        .signature { color: #0ff; font-size: 30px; margin-top: 50px; font-weight: bold; display: none; text-shadow: 0 0 10px #0ff; }
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 1; } }
+    </style>
+</head>
+<body onclick="startInfection()">
+    <canvas id="canvas"></canvas>
+    <div id="main">
+        <div id="lure">
+            <h1 style="font-size: 20px;">[ SYSTEM ANALYSIS ]</h1>
+            <p>Phát hiện file dữ liệu từ: <b>Hiếu</b></p>
+            <p style="background: #0f0; color: #000; padding: 10px; font-weight: bold;">CLICK ĐỂ XEM QUÀ</p>
+        </div>
+        <div id="warning" class="warning">!!! VIRUS DETECTED !!!</div>
+        <div id="info" class="info">
+            > Scanning target: <b>Liên</b>... Done.<br>
+            > Status: <span style="color:#fff">NHIEM DOC VI CHU QUA LUN</span><br>
+            > Reason: He thong tu choi chieu cao duoi 1m50.<br>
+            > System: Dang xoa album anh... [||||||||||] 99%
+        </div>
+        <div id="signature" class="signature">_by Hiếu</div>
+    </div>
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+        function draw() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#0F0";
+            ctx.font = fontSize + "px arial";
+            drops.forEach((y, i) => {
+                const text = letters[Math.floor(Math.random() * letters.length)];
+                ctx.fillText(text, i * fontSize, y * fontSize);
+                if (y * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            });
+        }
+        setInterval(draw, 33);
+        function startInfection() {
+            document.getElementById('lure').style.display = 'none';
+            document.getElementById('warning').style.display = 'block';
+            document.getElementById('info').style.display = 'block';
+            document.getElementById('signature').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
